@@ -107,7 +107,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Dashboard/Dashboard.tsx (297 lines) - dashboard (pages  dashboard)
 - src/pages/Logs/AuditLog.tsx (482 lines) - audit log (pages  logs)
 - src/pages/Logs/SystemLogsPage.tsx (1065 lines) - system logs page (pages  logs)
-- src/pages/SecFilings/CreateSecFilingPage.tsx (1695 lines) - create sec filing page (pages  sec filings)
+- src/pages/SecFilings/CreateSecFilingPage.tsx (1692 lines) - create sec filing page (pages  sec filings)
 - src/pages/SecFilings/MobileSignerPage.tsx (335 lines) - mobile signer page (pages  sec filings)
 - src/pages/SecFilings/SecFilingContributorPage.tsx (761 lines) - sec filing contributor page (pages  sec filings)
 - src/pages/SecFilings/SecFilingsPage.tsx (1338 lines) - sec filings page (pages  sec filings)
@@ -124,7 +124,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/SecFilings/components/DocumentOutline.tsx (345 lines) - document outline (pages  sec filings components)
 - src/pages/SecFilings/components/DocumentRunningHeader.tsx (51 lines) - Whether the open document is a script (dialogs and labels then speak of scripts, not SEC filings).
 - src/pages/SecFilings/components/DocumentSelectionBar.tsx (92 lines) - document selection bar (pages  sec filings components)
-- src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (124 lines) - document thumbnail preview (pages  sec filings components)
+- src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (129 lines) - document thumbnail preview (pages  sec filings components)
 - src/pages/SecFilings/components/DocumentTypeTabs.tsx (42 lines) - Tabs separating SEC filings and scripts in the Document Hub's recent documents section.
 - src/pages/SecFilings/components/DocumentVariableRenderer.tsx (162 lines) - document variable renderer (pages  sec filings components)
 - src/pages/SecFilings/components/EmbedFieldHighlightOverlay.tsx (128 lines) - Fallback: match ignoring minor whitespace differences inside the selection
@@ -172,7 +172,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/secFiling/secFilingSpreadsheet.ts (669 lines) - sec filing spreadsheet (services sec filing)
 - src/services/secFiling/secFilingStorage.ts (480 lines) - Documents, proposals and version history go through `docStore`, which is backed by the
 - src/services/secFiling/secFilingStore.ts (493 lines) - Server-backed store for filing documents, proposals and version history.
-- src/services/secFiling/secFilingSync.ts (321 lines) - Loads filing documents, proposals and version history from the server into the in-memory docStore (secFilingStore.ts) before the SEC page...
+- src/services/secFiling/secFilingSync.ts (366 lines) - Loads filing documents, proposals and version history from the server into the in-memory docStore (secFilingStore.ts) before the SEC page...
 - src/services/secFilingService.ts (190 lines) - Unified SEC Filing Service Facade Consolidates the modular SEC Filing subsystems: - secFilingStorage: LocalStorage quota handling, reclai...
 - src/services/secFilingTemplateService.ts (37 lines) - src/services/secFilingTemplateService.ts
 - src/services/secWorkflowService.ts (296 lines) - src/services/secWorkflowService.ts

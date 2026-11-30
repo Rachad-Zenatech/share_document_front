@@ -229,9 +229,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `DocumentSelectionBarProps` (interface) L14
 - `DocumentSelectionBar` (export const) L24 - Select all" with the count of ticked documents and a button to delete them (after a confirmation).
 
-## src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (124 lines) - document thumbnail preview (pages  sec filings components)
-- `ThumbnailBlock` (function) L7
-- `DocumentThumbnailPreview` (export function) L94
+## src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (129 lines) - document thumbnail preview (pages  sec filings components)
+- `ThumbnailBlock` (function) L8
+- `DocumentThumbnailPreview` (export function) L95
 
 ## src/pages/SecFilings/components/DocumentTypeTabs.tsx (42 lines) - Tabs separating SEC filings and scripts in the Document Hub's recent documents section.
 - `DocumentTypeTab` (export type) L6

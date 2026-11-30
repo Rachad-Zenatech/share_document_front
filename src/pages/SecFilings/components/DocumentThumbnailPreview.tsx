@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { ZENATECH_LOGO_DATA_URL } from '../../../data/zenatechLogoAsset';
 import { secFilingService } from '../../../services/secFilingService';
+import { docStoreInternals, getDocumentPreviewBlocks } from '../../../services/secFiling/secFilingStore';
 import type { SecBlock, SecDocumentSummary } from '../../../types/secFiling';
 import { paginateBlocks } from '../../../utils/secFilingPagination';
 
@@ -92,19 +93,23 @@ function ThumbnailBlock({ block }: { block: SecBlock }) {
 }
 
 export function DocumentThumbnailPreview({ doc }: { doc: SecDocumentSummary }) {
+  const isLoaded = docStoreInternals.getRevision(doc.id) !== null || !docStoreInternals.isServerBacked();
   const fullDoc = useMemo(() => {
-    return secFilingService.getDocumentContent(doc.id);
-  }, [doc.id]);
+    return isLoaded ? secFilingService.getDocumentContent(doc.id) : null;
+  }, [doc.id, isLoaded]);
 
   const page1Blocks = useMemo(() => {
-    if (!fullDoc || !fullDoc.blocks || fullDoc.blocks.length === 0) return [];
+    const preview = getDocumentPreviewBlocks(doc.id) as SecBlock[] | null;
+    if (!fullDoc || !fullDoc.blocks || fullDoc.blocks.length === 0) {
+      return preview && preview.length > 0 ? preview.slice(0, 6) : [];
+    }
     try {
       const pages = paginateBlocks(fullDoc.blocks);
       return pages.length > 0 && pages[0].blocks.length > 0 ? pages[0].blocks : fullDoc.blocks.slice(0, 6);
     } catch {
       return fullDoc.blocks.slice(0, 6);
     }
-  }, [fullDoc]);
+  }, [doc.id, fullDoc]);
 
   return (
     <div className="w-full h-full bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 p-2 text-[5.5px] leading-[7.5px] flex flex-col justify-between overflow-hidden select-none pointer-events-none font-sans">

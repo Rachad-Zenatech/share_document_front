@@ -141,17 +141,6 @@ async function doHydrate(proposalId?: string): Promise<void> {
   if (proposalId) requested = await fetchProposalWithRetry(proposalId);
 
   const ids = summaries.map((s) => s.id);
-  const [docs, proposalLists] = await Promise.all([
-    Promise.all(ids.map((id) => apiClient.get<ServerDoc>(`/sec-filings/documents/${enc(id)}`, quiet))),
-    Promise.all(
-      ids.map((id) =>
-        apiClient
-          .get<{ proposals: Array<Record<string, unknown>> }>(`/sec-filings/documents/${enc(id)}/proposals`, quiet)
-          .then((r) => r.proposals)
-      )
-    )
-  ]);
-
   const storedActive = localStorage.getItem(DOC_STORE_KEYS.ACTIVE_DOC_ID);
   const activeId =
     requested?.documentId ||
@@ -159,12 +148,21 @@ async function doHydrate(proposalId?: string): Promise<void> {
     ids[0] ||
     null;
 
-  const versions = activeId
-    ? (await apiClient.get<{ versions: Array<Record<string, unknown>> }>(
-        `/sec-filings/documents/${enc(activeId)}/versions`,
-        quiet
-      )).versions
-    : [];
+  // Fetch only the active document, its proposals, and its versions on startup instead
+  // of downloading every document in the company before rendering.
+  const [activeDocRes, proposalsRes, versionsRes] = activeId
+    ? await Promise.all([
+        apiClient.get<ServerDoc>(`/sec-filings/documents/${enc(activeId)}`, quiet),
+        apiClient.get<{ proposals: Array<Record<string, unknown>> }>(
+          `/sec-filings/documents/${enc(activeId)}/proposals`,
+          quiet
+        ),
+        apiClient.get<{ versions: Array<Record<string, unknown>> }>(
+          `/sec-filings/documents/${enc(activeId)}/versions`,
+          quiet
+        ),
+      ])
+    : [null, { proposals: [] }, { versions: [] }];
 
   const previews = new Map<string, unknown[]>();
   const list = summaries.map(({ previewBlocks, revision: _revision, ...summary }) => {
@@ -172,16 +170,16 @@ async function doHydrate(proposalId?: string): Promise<void> {
     return summary;
   });
 
-  const proposals = proposalLists.flat();
+  const proposals = [...proposalsRes.proposals];
   if (requested && !proposals.some((p) => p.id === requested!.proposal.id)) {
     proposals.unshift(requested.proposal);
   }
 
   docStoreInternals.enableServerBacking({
     list,
-    documents: docs.map((d) => ({ document: d.document, revision: d.revision })),
+    documents: activeDocRes ? [{ document: activeDocRes.document, revision: activeDocRes.revision }] : [],
     proposals,
-    versions,
+    versions: versionsRes.versions,
     previews,
     activeId
   });
@@ -295,10 +293,57 @@ export async function refreshActiveDocument(reason: string): Promise<boolean> {
   return true;
 }
 
+const docLoadsInFlight = new Map<string, Promise<void>>();
+
+/**
+ * Fetch a single document's full content, proposals, and versions on demand when it
+ * wasn't preloaded during initial hydration.
+ */
+export async function ensureDocumentLoaded(documentId: string): Promise<void> {
+  if (!documentId || !docStoreInternals.isServerBacked() || isGuestSession()) return;
+  if (docStoreInternals.getRevision(documentId) !== null) return;
+  const existing = docLoadsInFlight.get(documentId);
+  if (existing) return existing;
+
+  const load = (async () => {
+    try {
+      const [docRes, propRes, verRes] = await Promise.all([
+        apiClient.get<ServerDoc>(`/sec-filings/documents/${enc(documentId)}`, quiet),
+        apiClient.get<{ proposals: Array<Record<string, unknown>> }>(
+          `/sec-filings/documents/${enc(documentId)}/proposals`,
+          quiet
+        ),
+        apiClient.get<{ versions: Array<Record<string, unknown>> }>(
+          `/sec-filings/documents/${enc(documentId)}/versions`,
+          quiet
+        ),
+      ]);
+      if (!docStoreInternals.hasPendingDoc(documentId)) {
+        replaceDocument(documentId, docRes.document, docRes.revision);
+      }
+      docStoreInternals.mergeProposals(documentId, propRes.proposals);
+      docStoreInternals.mergeVersions(documentId, verRes.versions);
+      notifyUpdated('lazy-load');
+    } catch (err) {
+      console.warn('[sec-filing] could not load document on demand', err);
+    } finally {
+      docLoadsInFlight.delete(documentId);
+    }
+  })();
+
+  docLoadsInFlight.set(documentId, load);
+  return load;
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('sec-filing-document-opened', (e) => {
     const id = (e as CustomEvent<{ documentId: string }>).detail?.documentId;
-    if (id) void loadVersions(id);
+    if (!id) return;
+    if (docStoreInternals.getRevision(id) === null) {
+      void ensureDocumentLoaded(id);
+    } else {
+      void loadVersions(id);
+    }
   });
 
   document.addEventListener('visibilitychange', () => {

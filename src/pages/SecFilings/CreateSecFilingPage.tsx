@@ -61,6 +61,7 @@ import { Checkbox } from '../../components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
 import { toast } from 'sonner';
 import { secFilingService, canUserAccessDocument, isDocumentOwner } from '../../services/secFilingService';
+import { ensureDocumentLoaded } from '../../services/secFiling/secFilingSync';
 import { docStore } from '../../services/secFiling/secFilingStore';
 import { DOCUMENT_TEMPLATES } from '../../data/secDocumentTemplates';
 import TemplateCategoryTabs, { type TemplateCategory } from './components/TemplateCategoryTabs';
@@ -251,7 +252,8 @@ export default function CreateSecFilingPage() {
   } = useInfiniteSlice(filteredDocuments, 24, [searchQuery, ownershipFilter, docTypeTab, sortBy]);
 
   // Handlers
-  const handleOpenDoc = (id: string) => {
+  const handleOpenDoc = async (id: string) => {
+    await ensureDocumentLoaded(id);
     secFilingService.openDocument(id);
     navigate('/sec-filings/editor');
   };
@@ -276,7 +278,8 @@ export default function CreateSecFilingPage() {
     navigate('/sec-filings/editor');
   };
 
-  const handleDuplicate = (id: string) => {
+  const handleDuplicate = async (id: string) => {
+    await ensureDocumentLoaded(id);
     const copy = secFilingService.duplicateDocument(id);
     if (copy) {
       toast.success(`Created copy: ${copy.title}`);
@@ -314,6 +317,7 @@ export default function CreateSecFilingPage() {
   };
 
   const handleExportDoc = async (id: string) => {
+    await ensureDocumentLoaded(id);
     const doc = secFilingService.openDocument(id);
     try {
       const blob = await exportSecFilingToDocx(doc);
@@ -395,8 +399,7 @@ export default function CreateSecFilingPage() {
 
       const tableCount = parsedDoc.blocks.filter((b) => b.type === 'financial_table').length;
       toast.success(
-        `Imported "${parsedDoc.title}" with ${tableCount} converted table${tableCount === 1 ? '' : 's'}${
-          importLockBaseline ? ' and locked baseline' : ''
+        `Imported "${parsedDoc.title}" with ${tableCount} converted table${tableCount === 1 ? '' : 's'}${importLockBaseline ? ' and locked baseline' : ''
         }`
       );
 
@@ -835,8 +838,8 @@ export default function CreateSecFilingPage() {
                     {ownershipFilter === 'anyone'
                       ? 'Owned by anyone'
                       : ownershipFilter === 'me'
-                      ? 'Owned by me'
-                      : 'Not owned by me'}
+                        ? 'Owned by me'
+                        : 'Not owned by me'}
                   </span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                 </button>
@@ -858,22 +861,20 @@ export default function CreateSecFilingPage() {
             <div className="flex items-center border border-slate-200 dark:border-slate-800 rounded-xs bg-white dark:bg-slate-900 p-0.5">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-xs ${
-                  viewMode === 'grid'
-                    ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400'
-                    : 'text-slate-400 hover:text-slate-700'
-                }`}
+                className={`p-1.5 rounded-xs ${viewMode === 'grid'
+                  ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400'
+                  : 'text-slate-400 hover:text-slate-700'
+                  }`}
                 title="Grid view"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-xs ${
-                  viewMode === 'list'
-                    ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400'
-                    : 'text-slate-400 hover:text-slate-700'
-                }`}
+                className={`p-1.5 rounded-xs ${viewMode === 'list'
+                  ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400'
+                  : 'text-slate-400 hover:text-slate-700'
+                  }`}
                 title="List view"
               >
                 <List className="w-3.5 h-3.5" />
@@ -949,11 +950,10 @@ export default function CreateSecFilingPage() {
               return (
                 <div
                   key={doc.id}
-                  className={`flex flex-col bg-white dark:bg-slate-900 border rounded-sm shadow-2xs hover:border-blue-500 hover:shadow-md transition-all group overflow-hidden ${
-                    isActiveFiling
-                      ? 'border-blue-500/80 dark:border-blue-600/80 ring-1 ring-blue-500/30'
-                      : 'border-slate-200 dark:border-slate-800'
-                  }`}
+                  className={`flex flex-col bg-white dark:bg-slate-900 border rounded-sm shadow-2xs hover:border-blue-500 hover:shadow-md transition-all group overflow-hidden ${isActiveFiling
+                    ? 'border-blue-500/80 dark:border-blue-600/80 ring-1 ring-blue-500/30'
+                    : 'border-slate-200 dark:border-slate-800'
+                    }`}
                 >
                   {/* Document Thumbnail Preview (Paper Sheet) */}
                   <div
@@ -1021,45 +1021,45 @@ export default function CreateSecFilingPage() {
                       })()}
                     </div>
 
-                  {/* Actions Three Dots */}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="p-1 rounded-full text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        <MoreVertical className="w-4 h-4" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="text-xs">
-                      <DropdownMenuItem onClick={() => handleOpenDoc(doc.id)}>
-                        <FileText className="w-3.5 h-3.5 mr-2" /> Open in editor
-                      </DropdownMenuItem>
-                      {documentTypeOf(doc) !== 'script' && (<DropdownMenuItem onClick={() => setSelectorDoc(doc)}>
-                        <FileSpreadsheet className="w-3.5 h-3.5 mr-2 text-emerald-600" />
-                        {getAssignedSpreadsheet(doc.id) ? 'Change Linked Workbook...' : 'Link Spreadsheet Workbook...'}
-                      </DropdownMenuItem>)}
-                      <DropdownMenuItem onClick={() => handleOpenRename(doc)}>
-                        <Pencil className="w-3.5 h-3.5 mr-2" /> Rename
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleDuplicate(doc.id)}>
-                        <Copy className="w-3.5 h-3.5 mr-2" /> Make a copy
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleExportDoc(doc.id)}>
-                        <Download className="w-3.5 h-3.5 mr-2" /> Download Word (.docx)
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => setDeleteDocId(doc.id)}
-                        className="text-destructive focus:text-destructive"
-                      >
-                        <Trash2 className="w-3.5 h-3.5 mr-2" /> Remove
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                    {/* Actions Three Dots */}
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button className="p-1 rounded-full text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                          <MoreVertical className="w-4 h-4" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="text-xs">
+                        <DropdownMenuItem onClick={() => handleOpenDoc(doc.id)}>
+                          <FileText className="w-3.5 h-3.5 mr-2" /> Open in editor
+                        </DropdownMenuItem>
+                        {documentTypeOf(doc) !== 'script' && (<DropdownMenuItem onClick={() => setSelectorDoc(doc)}>
+                          <FileSpreadsheet className="w-3.5 h-3.5 mr-2 text-emerald-600" />
+                          {getAssignedSpreadsheet(doc.id) ? 'Change Linked Workbook...' : 'Link Spreadsheet Workbook...'}
+                        </DropdownMenuItem>)}
+                        <DropdownMenuItem onClick={() => handleOpenRename(doc)}>
+                          <Pencil className="w-3.5 h-3.5 mr-2" /> Rename
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDuplicate(doc.id)}>
+                          <Copy className="w-3.5 h-3.5 mr-2" /> Make a copy
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleExportDoc(doc.id)}>
+                          <Download className="w-3.5 h-3.5 mr-2" /> Download Word (.docx)
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onClick={() => setDeleteDocId(doc.id)}
+                          className="text-destructive focus:text-destructive"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 mr-2" /> Remove
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              );
+            })}
+          </div>
+        )}
 
         {/* ----------------------------------------------------------- */}
         {/* DOCUMENTS LIST VIEW                                         */}
@@ -1082,9 +1082,8 @@ export default function CreateSecFilingPage() {
                     <tr
                       key={doc.id}
                       onClick={() => handleOpenDoc(doc.id)}
-                      className={`hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors ${
-                        isActiveFiling ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''
-                      }`}
+                      className={`hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors ${isActiveFiling ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''
+                        }`}
                     >
                       <td className="px-4 py-3 flex items-center gap-2.5 font-medium text-slate-800 dark:text-slate-200">
                         <span onClick={(e) => e.stopPropagation()} className="flex items-center">
@@ -1395,9 +1394,8 @@ export default function CreateSecFilingPage() {
                         prev.includes(tmpl.id) ? prev.filter((id) => id !== tmpl.id) : [...prev, tmpl.id]
                       )
                     }
-                    className={`p-2.5 rounded-sm border cursor-pointer flex items-center gap-2 ${
-                      selectedTemplates.includes(tmpl.id) ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40' : 'border-border'
-                    }`}
+                    className={`p-2.5 rounded-sm border cursor-pointer flex items-center gap-2 ${selectedTemplates.includes(tmpl.id) ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40' : 'border-border'
+                      }`}
                   >
                     <Checkbox checked={selectedTemplates.includes(tmpl.id)} />
                     <span className="font-medium text-xs truncate">{tmpl.name}</span>
@@ -1465,11 +1463,10 @@ export default function CreateSecFilingPage() {
                   if (file) handleFilePicked(file);
                 }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${
-                  isDragOver
-                    ? 'border-blue-500 bg-blue-50/60 dark:bg-blue-950/40'
-                    : 'border-slate-300 dark:border-slate-700 hover:border-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900/50'
-                }`}
+                className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${isDragOver
+                  ? 'border-blue-500 bg-blue-50/60 dark:bg-blue-950/40'
+                  : 'border-slate-300 dark:border-slate-700 hover:border-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900/50'
+                  }`}
               >
                 <UploadCloud className="w-10 h-10 text-blue-500 mx-auto mb-2" />
                 <p className="font-semibold text-sm text-foreground">Click to browse or drop document here</p>
@@ -1488,8 +1485,8 @@ export default function CreateSecFilingPage() {
                       {importFile.name.endsWith('.docx')
                         ? 'Microsoft Word Document'
                         : importFile.name.endsWith('.json')
-                        ? 'JSON Structured Document'
-                        : 'Text / Table File'}
+                          ? 'JSON Structured Document'
+                          : 'Text / Table File'}
                     </p>
                   </div>
                 </div>

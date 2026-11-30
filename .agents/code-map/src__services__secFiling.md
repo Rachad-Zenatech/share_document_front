@@ -164,7 +164,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `onSyncStatus` (export function) L476
 - `setDocReplacedHandler` (export function) L483 - Lets the storage layer drop its in-memory pending copy when the server copy replaces it.
 
-## src/services/secFiling/secFilingSync.ts (321 lines) - Loads filing documents, proposals and version history from the server into the in-memory docStore (secFilingStore.ts) before the SEC page...
+## src/services/secFiling/secFilingSync.ts (366 lines) - Loads filing documents, proposals and version history from the server into the in-memory docStore (secFilingStore.ts) before the SEC page...
 - `ServerSummary` (type) L22
 - `ServerDoc` (type) L27
 - `readLocal` (function) L36
@@ -172,9 +172,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `migrateBrowserData` (function) L56 - Upload this browser's localStorage documents/proposals/history once.
 - `fetchProposalWithRetry` (function) L122
 - `doHydrate` (function) L135
-- `doGuestHydrate` (function) L199 - A guest contributor loads only their proposal and its document.
-- `hydrateSecFilingData` (export function) L225 - Load everything once per page load.
-- `isSecFilingDataHydrated` (export function) L239
-- `ensureProposalLoaded` (function) L243
-- `loadVersions` (function) L254
-- `refreshActiveDocument` (export function) L272 - Pick up what other people saved to the open document (and its proposals).
+- `doGuestHydrate` (function) L197 - A guest contributor loads only their proposal and its document.
+- `hydrateSecFilingData` (export function) L223 - Load everything once per page load.
+- `isSecFilingDataHydrated` (export function) L237
+- `ensureProposalLoaded` (function) L241
+- `loadVersions` (function) L252
+- `refreshActiveDocument` (export function) L270 - Pick up what other people saved to the open document (and its proposals).
+- `ensureDocumentLoaded` (export function) L302 - Fetch a single document's full content, proposals, and versions on demand when it  wasn't preloaded during initial hydration.

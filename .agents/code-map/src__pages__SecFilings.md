@@ -4,31 +4,31 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/SecFilings/CreateSecFilingPage.tsx (1695 lines) - create sec filing page (pages  sec filings)
-- `PublicCompanyEntity` (interface) L76
-- `CreateSecFilingPage` (export function) L130
-    - `navigate` (fn) L131
-    - `allSpreadsheets` (fn) L154
-    - `getAssignedSpreadsheet` (fn) L155
-    - `refreshDocuments` (fn) L189 - Refresh document list
-    - `scopedDocuments` (fn) L194 - Filtered & Sorted Documents
-    - `filteredDocuments` (fn) L229
-    - `visibleIds` (fn) L243
-    - `selection` (fn) L244
-    - `handleOpenDoc` (fn) L254 - Handlers
-    - `handleCreateFromTemplate` (fn) L259
-    - `handleStartBlank` (fn) L269
-    - `handleDuplicate` (fn) L279
-    - `handleOpenRename` (fn) L287
-    - `handleSaveRename` (fn) L292
-    - `handleConfirmDelete` (fn) L300
-    - `handleDeleteSelected` (fn) L308
-    - `handleExportDoc` (fn) L316
-    - `handleFilePicked` (fn) L327
-    - `handleImportFileInputChange` (fn) L346
-    - `handleExecuteImportAndLock` (fn) L355
-    - `formatDateLabel` (fn) L413
-    - `handleCreateCustomFilingWizard` (fn) L421 - Step 4 of custom multi-company wizard
+## src/pages/SecFilings/CreateSecFilingPage.tsx (1692 lines) - create sec filing page (pages  sec filings)
+- `PublicCompanyEntity` (interface) L77
+- `CreateSecFilingPage` (export function) L131
+    - `navigate` (fn) L132
+    - `allSpreadsheets` (fn) L155
+    - `getAssignedSpreadsheet` (fn) L156
+    - `refreshDocuments` (fn) L190 - Refresh document list
+    - `scopedDocuments` (fn) L195 - Filtered & Sorted Documents
+    - `filteredDocuments` (fn) L230
+    - `visibleIds` (fn) L244
+    - `selection` (fn) L245
+    - `handleOpenDoc` (fn) L255 - Handlers
+    - `handleCreateFromTemplate` (fn) L261
+    - `handleStartBlank` (fn) L271
+    - `handleDuplicate` (fn) L281
+    - `handleOpenRename` (fn) L290
+    - `handleSaveRename` (fn) L295
+    - `handleConfirmDelete` (fn) L303
+    - `handleDeleteSelected` (fn) L311
+    - `handleExportDoc` (fn) L319
+    - `handleFilePicked` (fn) L331
+    - `handleImportFileInputChange` (fn) L350
+    - `handleExecuteImportAndLock` (fn) L359
+    - `formatDateLabel` (fn) L416
+    - `handleCreateCustomFilingWizard` (fn) L424 - Step 4 of custom multi-company wizard
 
 ## src/pages/SecFilings/MobileSignerPage.tsx (335 lines) - mobile signer page (pages  sec filings)
 - `MobileSignerPage` (export const) L12
