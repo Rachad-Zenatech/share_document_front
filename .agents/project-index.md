@@ -75,6 +75,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useDocumentSelection.ts (38 lines) - Which documents of the visible list are ticked, for deleting several at once.
 - src/hooks/useFinancialTableTemplates.ts (87 lines) - The kind of the document being edited (its list entry is in memory once the documents have loaded).
 - src/hooks/useHeartbeat.ts (45 lines) - Track user activity
+- src/hooks/useInfiniteSlice.ts (50 lines) - use infinite slice (hooks)
 - src/hooks/useInviteDirectory.ts (32 lines) - Directory unavailable (offline or no permission).
 - src/hooks/useNotifications.ts (277 lines) - use notifications (hooks)
 - src/hooks/useScriptColumnResize.ts (81 lines) - use script column resize (hooks)
@@ -106,7 +107,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Dashboard/Dashboard.tsx (297 lines) - dashboard (pages  dashboard)
 - src/pages/Logs/AuditLog.tsx (482 lines) - audit log (pages  logs)
 - src/pages/Logs/SystemLogsPage.tsx (1065 lines) - system logs page (pages  logs)
-- src/pages/SecFilings/CreateSecFilingPage.tsx (1794 lines) - create sec filing page (pages  sec filings)
+- src/pages/SecFilings/CreateSecFilingPage.tsx (1695 lines) - create sec filing page (pages  sec filings)
 - src/pages/SecFilings/MobileSignerPage.tsx (335 lines) - mobile signer page (pages  sec filings)
 - src/pages/SecFilings/SecFilingContributorPage.tsx (761 lines) - sec filing contributor page (pages  sec filings)
 - src/pages/SecFilings/SecFilingsPage.tsx (1338 lines) - sec filings page (pages  sec filings)
@@ -118,10 +119,12 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/SecFilings/components/BlockInspector.tsx (736 lines) - block inspector (pages  sec filings components)
 - src/pages/SecFilings/components/BlockItem.tsx (3714 lines) - block item (pages  sec filings components)
 - src/pages/SecFilings/components/ContributorInviteModal.tsx (898 lines) - contributor invite modal (pages  sec filings components)
+- src/pages/SecFilings/components/DocumentEndlessFooter.tsx (29 lines) - document endless footer (pages  sec filings components)
 - src/pages/SecFilings/components/DocumentMergeReview.tsx (14 lines) - The merge review that fits the open document: the script's own for a script, the filing's for everything else.
 - src/pages/SecFilings/components/DocumentOutline.tsx (345 lines) - document outline (pages  sec filings components)
 - src/pages/SecFilings/components/DocumentRunningHeader.tsx (51 lines) - Whether the open document is a script (dialogs and labels then speak of scripts, not SEC filings).
 - src/pages/SecFilings/components/DocumentSelectionBar.tsx (92 lines) - document selection bar (pages  sec filings components)
+- src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (124 lines) - document thumbnail preview (pages  sec filings components)
 - src/pages/SecFilings/components/DocumentTypeTabs.tsx (42 lines) - Tabs separating SEC filings and scripts in the Document Hub's recent documents section.
 - src/pages/SecFilings/components/DocumentVariableRenderer.tsx (162 lines) - document variable renderer (pages  sec filings components)
 - src/pages/SecFilings/components/EmbedFieldHighlightOverlay.tsx (128 lines) - Fallback: match ignoring minor whitespace differences inside the selection

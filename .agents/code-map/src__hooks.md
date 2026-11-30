@@ -24,6 +24,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useHeartbeat.ts (45 lines) - Track user activity
 - `useHeartbeat` (export function) L4
 
+## src/hooks/useInfiniteSlice.ts (50 lines) - use infinite slice (hooks)
+- `useInfiniteSlice` (export function) L6 - Slices a list into incrementally larger batches as the user scrolls near a sentinel element.
+
 ## src/hooks/useInviteDirectory.ts (32 lines) - Directory unavailable (offline or no permission).
 - `useInviteDirectory` (export function) L12 - The people an invite can be sent to.
 

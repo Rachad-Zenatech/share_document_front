@@ -17,7 +17,7 @@ to find the right file.
 | .agents/code-map/src__components__SecFilings.md | 1 | 1 KB |
 | .agents/code-map/src__components__ui.md | 35 | 8 KB |
 | .agents/code-map/src__data.md | 8 | 3 KB |
-| .agents/code-map/src__hooks.md | 12 | 7 KB |
+| .agents/code-map/src__hooks.md | 13 | 7 KB |
 | .agents/code-map/src__lib.md | 5 | 2 KB |
 | .agents/code-map/src__pages__Auth.md | 2 | 1 KB |
 | .agents/code-map/src__pages__Configurations.md | 7 | 3 KB |
@@ -25,7 +25,7 @@ to find the right file.
 | .agents/code-map/src__pages__Dashboard.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Logs.md | 2 | 1 KB |
 | .agents/code-map/src__pages__SecFilings.md | 6 | 5 KB |
-| .agents/code-map/src__pages__SecFilings__components.md | 34 | 24 KB |
+| .agents/code-map/src__pages__SecFilings__components.md | 36 | 25 KB |
 | .agents/code-map/src__pages__SecFilings__embed.md | 6 | 2 KB |
 | .agents/code-map/src__services.md | 13 | 6 KB |
 | .agents/code-map/src__services__secFiling.md | 9 | 10 KB |

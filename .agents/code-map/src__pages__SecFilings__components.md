@@ -203,6 +203,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `handleCopyExistingLink` (fn) L250
     - `handleSwitchToContributorSession` (fn) L258
 
+## src/pages/SecFilings/components/DocumentEndlessFooter.tsx (29 lines) - document endless footer (pages  sec filings components)
+- `DocumentEndlessFooterProps` (interface) L3
+- `DocumentEndlessFooter` (export function) L10
+
 ## src/pages/SecFilings/components/DocumentMergeReview.tsx (14 lines) - The merge review that fits the open document: the script's own for a script, the filing's for everything else.
 - `DocumentMergeReview` (export const) L7 - The merge review that fits the open document: the script's own for a script, the filing's for everything else.
 
@@ -224,6 +228,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/SecFilings/components/DocumentSelectionBar.tsx (92 lines) - document selection bar (pages  sec filings components)
 - `DocumentSelectionBarProps` (interface) L14
 - `DocumentSelectionBar` (export const) L24 - Select all" with the count of ticked documents and a button to delete them (after a confirmation).
+
+## src/pages/SecFilings/components/DocumentThumbnailPreview.tsx (124 lines) - document thumbnail preview (pages  sec filings components)
+- `ThumbnailBlock` (function) L7
+- `DocumentThumbnailPreview` (export function) L94
 
 ## src/pages/SecFilings/components/DocumentTypeTabs.tsx (42 lines) - Tabs separating SEC filings and scripts in the Document Hub's recent documents section.
 - `DocumentTypeTab` (export type) L6
