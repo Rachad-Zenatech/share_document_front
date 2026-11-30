@@ -22,12 +22,18 @@ pipelines:
 
               if [ -f .env.production ]; then
                 SAVED_VITE_API_BASE_URL="${VITE_API_BASE_URL:-}"
+                SAVED_VITE_ADMIN_PORTAL_URL="${VITE_ADMIN_PORTAL_URL:-}"
+                SAVED_VITE_MOBILE_APP_URL="${VITE_MOBILE_APP_URL:-}"
                 sed -i 's/\r$//' .env.production
                 set -a
                 . ./.env.production
                 set +a
                 [ -n "$SAVED_VITE_API_BASE_URL" ] && VITE_API_BASE_URL="$SAVED_VITE_API_BASE_URL"
+                [ -n "$SAVED_VITE_ADMIN_PORTAL_URL" ] && VITE_ADMIN_PORTAL_URL="$SAVED_VITE_ADMIN_PORTAL_URL"
+                [ -n "$SAVED_VITE_MOBILE_APP_URL" ] && VITE_MOBILE_APP_URL="$SAVED_VITE_MOBILE_APP_URL"
                 export VITE_API_BASE_URL="${VITE_API_BASE_URL:-}"
+                [ -n "${VITE_ADMIN_PORTAL_URL:-}" ] && export VITE_ADMIN_PORTAL_URL
+                [ -n "${VITE_MOBILE_APP_URL:-}" ] && export VITE_MOBILE_APP_URL
               fi
 
               npm ci || npm install
@@ -62,68 +68,77 @@ pipelines:
               fi
 
               if [ -f .env.production ]; then
-                SAVED_AWS_REGION="${AWS_REGION:-}"
+                SAVED_REGION="${REGION:-}"
+                SAVED_ACCOUNT_ID="${ACCOUNT_ID:-}"
+                SAVED_BUCKET_NAME="${BUCKET_NAME:-}"
+                SAVED_DISTRIBUTION_ID="${DISTRIBUTION_ID:-}"
+                SAVED_DISTRIBUTION_NAME="${DISTRIBUTION_NAME:-}"
                 SAVED_AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID:-}"
                 SAVED_AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY:-}"
-                SAVED_S3_BUCKET_NAME="${S3_BUCKET_NAME:-}"
-                SAVED_CLOUDFRONT_DISTRIBUTION_ID="${CLOUDFRONT_DISTRIBUTION_ID:-}"
+
                 sed -i 's/\r$//' .env.production
                 set -a
                 . ./.env.production
                 set +a
-                [ -n "$SAVED_AWS_REGION" ] && AWS_REGION="$SAVED_AWS_REGION"
+
+                [ -n "$SAVED_REGION" ] && REGION="$SAVED_REGION"
+                [ -n "$SAVED_ACCOUNT_ID" ] && ACCOUNT_ID="$SAVED_ACCOUNT_ID"
+                [ -n "$SAVED_BUCKET_NAME" ] && BUCKET_NAME="$SAVED_BUCKET_NAME"
+                [ -n "$SAVED_DISTRIBUTION_ID" ] && DISTRIBUTION_ID="$SAVED_DISTRIBUTION_ID"
+                [ -n "$SAVED_DISTRIBUTION_NAME" ] && DISTRIBUTION_NAME="$SAVED_DISTRIBUTION_NAME"
                 [ -n "$SAVED_AWS_ACCESS_KEY_ID" ] && AWS_ACCESS_KEY_ID="$SAVED_AWS_ACCESS_KEY_ID"
                 [ -n "$SAVED_AWS_SECRET_ACCESS_KEY" ] && AWS_SECRET_ACCESS_KEY="$SAVED_AWS_SECRET_ACCESS_KEY"
-                [ -n "$SAVED_S3_BUCKET_NAME" ] && S3_BUCKET_NAME="$SAVED_S3_BUCKET_NAME"
-                [ -n "$SAVED_CLOUDFRONT_DISTRIBUTION_ID" ] && CLOUDFRONT_DISTRIBUTION_ID="$SAVED_CLOUDFRONT_DISTRIBUTION_ID"
               fi
 
-              AWS_REGION_VAL="${AWS_REGION:-${REGION:-ca-central-1}}"
-              S3_BUCKET_VAL="${S3_BUCKET_NAME:-${BUCKET_NAME:-}}"
-              CF_DIST_VAL="${CLOUDFRONT_DISTRIBUTION_ID:-${DISTRIBUTION_ID:-${DISTRIBUTION_NAME:-}}}"
-              AWS_KEY="${AWS_ACCESS_KEY_ID:-${AWS_ACCESS_KEY:-${ACCESS_KEY:-}}}"
-              AWS_SECRET="${AWS_SECRET_ACCESS_KEY:-${SECRET_ACCESS_KEY:-}}"
+              REGION="${REGION:-ca-central-1}"
+              DIST_ID="${DISTRIBUTION_ID:-${DISTRIBUTION_NAME:-}}"
 
-              if [ -z "$S3_BUCKET_VAL" ] || [ -z "$CF_DIST_VAL" ]; then
-                echo "ERROR: S3_BUCKET_NAME/BUCKET_NAME or CLOUDFRONT_DISTRIBUTION_ID/DISTRIBUTION_ID is missing."
+              if [ -z "${BUCKET_NAME:-}" ] || [ -z "$DIST_ID" ]; then
+                echo "ERROR: BUCKET_NAME or DISTRIBUTION_ID / DISTRIBUTION_NAME is missing."
                 exit 1
               fi
-              if [ -z "$AWS_KEY" ] || [ -z "$AWS_SECRET" ]; then
+              if [ -z "${AWS_ACCESS_KEY_ID:-}" ] || [ -z "${AWS_SECRET_ACCESS_KEY:-}" ]; then
                 echo "ERROR: AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY is missing."
                 exit 1
               fi
-              export AWS_ACCESS_KEY_ID="$AWS_KEY"
-              export AWS_SECRET_ACCESS_KEY="$AWS_SECRET"
-              export AWS_DEFAULT_REGION="$AWS_REGION_VAL"
+
+              export AWS_ACCESS_KEY_ID
+              export AWS_SECRET_ACCESS_KEY
+              export AWS_DEFAULT_REGION="$REGION"
+
+              # Verify AWS caller identity silently
               aws sts get-caller-identity > /dev/null
 
               # Keep previous hashed chunks in assets/ so already-open tabs can still lazy-load routes.
               if [ -d "dist/assets" ]; then
-                aws s3 sync dist/assets/ "s3://${S3_BUCKET_VAL}/assets/" \
+                aws s3 sync dist/assets/ "s3://${BUCKET_NAME}/assets/" \
                   --cache-control "public, max-age=31536000, immutable" \
                   --only-show-errors
               fi
 
-              aws s3 sync dist/ "s3://${S3_BUCKET_VAL}" \
+              aws s3 sync dist/ "s3://${BUCKET_NAME}" \
                 --exclude "assets/*" \
                 --exclude "index.html" \
                 --only-show-errors
 
               # Upload index.html last with no-cache so new page loads always resolve the latest hashed chunks.
-              aws s3 cp dist/index.html "s3://${S3_BUCKET_VAL}/index.html" \
+              aws s3 cp dist/index.html "s3://${BUCKET_NAME}/index.html" \
                 --cache-control "no-cache, no-store, must-revalidate" \
                 --content-type "text/html; charset=utf-8" \
                 --only-show-errors
 
-              aws s3api head-object --bucket "${S3_BUCKET_VAL}" --key "index.html" > /dev/null
+              aws s3api head-object --bucket "${BUCKET_NAME}" --key "index.html" > /dev/null
 
-              target_dist="$CF_DIST_VAL"
+              target_dist="$DIST_ID"
               if [[ "$target_dist" == *"."* ]]; then
                 resolved_id="$(aws cloudfront list-distributions --query "DistributionList.Items[?DomainName=='${target_dist}' || contains(Aliases.Items || \`[]\`, '${target_dist}')].Id | [0]" --output text 2>/dev/null || true)"
                 if [ -n "$resolved_id" ] && [ "$resolved_id" != "None" ]; then
                   target_dist="$resolved_id"
                 fi
               fi
+
+              echo "Verifying CloudFront distribution..."
+              aws cloudfront get-distribution --id "${target_dist}" > /dev/null
 
               invalidation_id="$(aws cloudfront create-invalidation --distribution-id "$target_dist" --paths "/*" --query "Invalidation.Id" --output text)"
               echo "CloudFront invalidation created."
