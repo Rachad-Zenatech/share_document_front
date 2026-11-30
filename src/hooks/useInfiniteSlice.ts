@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+const DEFAULT_PAGE_SIZE = (() => {
+  const parsed = Number(import.meta.env.VITE_DOCS_PAGE_SIZE);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 24;
+})();
+
 /**
  * Slices a list into incrementally larger batches as the user scrolls near a sentinel element.
  */
 export function useInfiniteSlice<T>(
   items: T[],
-  pageSize: number,
-  resetDeps: readonly unknown[]
+  resetDeps: readonly unknown[],
+  pageSize: number = DEFAULT_PAGE_SIZE
 ) {
   const [displayCount, setDisplayCount] = useState(pageSize);
   const observerRef = useRef<IntersectionObserver | null>(null);

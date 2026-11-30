@@ -249,7 +249,7 @@ export default function CreateSecFilingPage() {
     visibleItems: visibleDocuments,
     hasMore: hasMoreDocs,
     loadMoreRef,
-  } = useInfiniteSlice(filteredDocuments, 24, [searchQuery, ownershipFilter, docTypeTab, sortBy]);
+  } = useInfiniteSlice(filteredDocuments, [searchQuery, ownershipFilter, docTypeTab, sortBy]);
 
   // Handlers
   const handleOpenDoc = async (id: string) => {

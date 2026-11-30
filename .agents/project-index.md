@@ -75,7 +75,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useDocumentSelection.ts (38 lines) - Which documents of the visible list are ticked, for deleting several at once.
 - src/hooks/useFinancialTableTemplates.ts (87 lines) - The kind of the document being edited (its list entry is in memory once the documents have loaded).
 - src/hooks/useHeartbeat.ts (45 lines) - Track user activity
-- src/hooks/useInfiniteSlice.ts (50 lines) - use infinite slice (hooks)
+- src/hooks/useInfiniteSlice.ts (55 lines) - use infinite slice (hooks)
 - src/hooks/useInviteDirectory.ts (32 lines) - Directory unavailable (offline or no permission).
 - src/hooks/useNotifications.ts (277 lines) - use notifications (hooks)
 - src/hooks/useScriptColumnResize.ts (81 lines) - use script column resize (hooks)
