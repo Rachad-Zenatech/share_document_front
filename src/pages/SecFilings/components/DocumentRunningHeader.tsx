@@ -11,7 +11,7 @@ import { SCRIPT_FONT_FAMILY } from '../../../types/documentType';
 export const isScriptDocument = (): boolean => activeDocumentType() === 'script';
 
 /** What the open document is called in titles and hints. */
-export const documentKindLabel = (): string => (isScriptDocument() ? 'Script' : 'SEC Filing');
+export const documentKindLabel = (): string => (isScriptDocument() ? 'Script' : 'Share Document');
 
 /** A block type as people read it: a script's table is a script table, not a financial one. */
 export const blockTypeLabel = (type: string): string =>

@@ -1514,7 +1514,7 @@ export const MergeReviewModal: React.FC<MergeReviewModalProps> = ({
 
                   {/* Document Footer */}
                   <div className="pt-6 mt-8 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-sans select-none">
-                    <span className="italic">Confidential — SEC Filing Merge Review Copy</span>
+                    <span className="italic">Confidential — Share Document Merge Review Copy</span>
                     <span className="font-bold text-[#0E2841]">
                       ZenaTech, Inc. • Six Months Ended June 30, 2026
                     </span>
@@ -1700,7 +1700,7 @@ export const MergeReviewModal: React.FC<MergeReviewModalProps> = ({
 
                 {/* Side-by-Side Footer */}
                 <div className="pt-6 mt-8 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between text-[11px] text-slate-500 font-sans select-none">
-                  <span className="italic">Confidential — SEC Filing Side-by-Side Synchronized Comparison</span>
+                  <span className="italic">Confidential — Share Document Side-by-Side Synchronized Comparison</span>
                   <span className="font-bold text-[#0E2841]">
                     ZenaTech, Inc. • Six Months Ended June 30, 2026
                   </span>
@@ -2397,7 +2397,7 @@ const SecDocBlockRenderer: React.FC<{
         <div className="flex flex-col items-center max-w-full">
           <img
             src={b.url || ZENATECH_LOGO_DATA_URL}
-            alt={b.alt || 'SEC Filing Document Asset'}
+            alt={b.alt || 'Share Document Asset'}
             style={{ width: b.width ? `${b.width}px` : '260px', height: 'auto' }}
             className="object-contain"
           />

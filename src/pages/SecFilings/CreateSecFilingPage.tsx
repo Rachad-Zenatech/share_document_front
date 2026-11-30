@@ -1177,7 +1177,7 @@ export default function CreateSecFilingPage() {
           <div className="py-16 text-center">
             <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-              {docTypeTab === 'script' ? 'No scripts found' : docTypeTab === 'sec-filing' ? 'No SEC filings found' : 'No documents found'}
+              {docTypeTab === 'script' ? 'No scripts found' : docTypeTab === 'sec-filing' ? 'No share documents found' : 'No documents found'}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               {searchQuery ? `No files matching "${searchQuery}"` : 'Create your first document using the templates above.'}

@@ -137,7 +137,7 @@ const InlineAddBlockComponent: React.FC<InlineAddBlockProps> = ({
   const menuHeader = (
     <div className="px-2 py-1.5 border-b border-slate-100 dark:border-zinc-800 mb-1">
       <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
-        {isScript ? 'Insert Script Content' : 'Insert SEC Filing Block'}
+        {isScript ? 'Insert Script Content' : 'Insert Document Block'}
       </p>
       <p className="text-[11px] text-slate-500 dark:text-zinc-400">
         {isScript ? 'Choose content to add to your script' : 'Select a block type to add to the document'}

@@ -40,7 +40,7 @@ const HUB_SERVERS: { id: string; name: string; user: string; port: number }[] = 
   { id: "social_media_compliance", name: "Social Media Compliance", user: "compliance_service", port: 8009 },
   { id: "finance", name: "Finance (Enterprise System)", user: "finance_service", port: 8001 },
   { id: "marketing", name: "Marketing Management", user: "marketing_service", port: 8010 },
-  { id: "sec_filing", name: "SEC Filing (Share Document)", user: "sec_filing_service", port: 8006 },
+  { id: "sec_filing", name: "Share Document", user: "sec_filing_service", port: 8006 },
   { id: "travel", name: "Travel Management", user: "travel_service", port: 8008 },
   { id: "real_estate", name: "Real Estate", user: "real_estate_service", port: 8007 },
 ];

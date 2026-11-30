@@ -13,7 +13,7 @@ interface DocumentTypeTabsProps {
 
 const TABS: { id: DocumentTypeTab; label: string; icon: typeof Layers }[] = [
   { id: 'all', label: 'All', icon: Layers },
-  { id: 'sec-filing', label: 'SEC Filings', icon: FileText },
+  { id: 'sec-filing', label: 'Share Documents', icon: FileText },
   { id: 'script', label: 'Scripts', icon: Clapperboard },
 ];
 

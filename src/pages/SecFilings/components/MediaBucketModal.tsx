@@ -565,7 +565,7 @@ export const MediaBucketModal: React.FC<MediaBucketModalProps> = ({
         <div className="px-6 py-3 border-t border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-            <span>Images stored here are shared across SEC filings and company reports.</span>
+            <span>Images stored here are shared across Share Document and company reports.</span>
           </div>
 
           <Button type="button" variant="outline" size="sm" onClick={onClose}>

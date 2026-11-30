@@ -3478,7 +3478,7 @@ const SignatureBlockEditor: React.FC<{
           onOpenChange={(isOpen) => {
             if (!isOpen) setMobileSignOfficerIdx(null);
           }}
-          documentTitle="SEC Filing Document"
+          documentTitle="Share Document"
           documentId="sec-active-doc"
           block={block}
           officerIndex={mobileSignOfficerIdx}
