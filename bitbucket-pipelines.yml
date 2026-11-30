@@ -88,11 +88,14 @@ pipelines:
                 echo "ERROR: S3_BUCKET_NAME/BUCKET_NAME or CLOUDFRONT_DISTRIBUTION_ID/DISTRIBUTION_ID is missing."
                 exit 1
               fi
-              if [ -n "$AWS_KEY" ] && [ -n "$AWS_SECRET" ]; then
-                export AWS_ACCESS_KEY_ID="$AWS_KEY"
-                export AWS_SECRET_ACCESS_KEY="$AWS_SECRET"
+              if [ -z "$AWS_KEY" ] || [ -z "$AWS_SECRET" ]; then
+                echo "ERROR: AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY is missing."
+                exit 1
               fi
+              export AWS_ACCESS_KEY_ID="$AWS_KEY"
+              export AWS_SECRET_ACCESS_KEY="$AWS_SECRET"
               export AWS_DEFAULT_REGION="$AWS_REGION_VAL"
+              aws sts get-caller-identity > /dev/null
 
               # Keep previous hashed chunks in assets/ so already-open tabs can still lazy-load routes.
               if [ -d "dist/assets" ]; then
@@ -112,7 +115,7 @@ pipelines:
                 --content-type "text/html; charset=utf-8" \
                 --only-show-errors
 
-              aws s3api head-object --bucket "${S3_BUCKET_VAL}" --key "index.html"
+              aws s3api head-object --bucket "${S3_BUCKET_VAL}" --key "index.html" > /dev/null
 
               target_dist="$CF_DIST_VAL"
               if [[ "$target_dist" == *"."* ]]; then
@@ -123,5 +126,5 @@ pipelines:
               fi
 
               invalidation_id="$(aws cloudfront create-invalidation --distribution-id "$target_dist" --paths "/*" --query "Invalidation.Id" --output text)"
-              echo "CloudFront invalidation created: ${invalidation_id}"
+              echo "CloudFront invalidation created."
               aws cloudfront wait invalidation-completed --distribution-id "$target_dist" --id "$invalidation_id" || true
