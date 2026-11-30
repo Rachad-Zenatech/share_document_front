@@ -20,9 +20,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `HubConnectedServer` (export interface) L19
 - `MessageHubStatusResponse` (export interface) L35
 
-## src/components/AppShell/messageHub/useMessageHubStatus.ts (270 lines) - use message hub status (components  app shell message hub)
+## src/components/AppShell/messageHub/useMessageHubStatus.ts (313 lines) - use message hub status (components  app shell message hub)
 - `forceServerOffline` (function) L12
 - `buildOfflineServer` (function) L53
 - `buildAllOfflineFallback` (function) L96
 - `fetchWithTimeout` (function) L128
-- `useMessageHubStatus` (export function) L139 - Fetches, streams via SSE, and tests live RabbitMQ Message Hub status.
+- `subscribeHubStream` (function) L138
+- `useMessageHubStatus` (export function) L177 - Fetches, streams via SSE, and tests live RabbitMQ Message Hub status.

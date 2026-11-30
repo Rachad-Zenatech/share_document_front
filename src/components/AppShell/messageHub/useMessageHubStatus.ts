@@ -135,6 +135,44 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutM
   }
 }
 
+async function subscribeHubStream(
+  streamUrl: string,
+  onMessage: (payload: MessageHubStatusResponse) => void,
+  onDrop: () => void,
+  signal: AbortSignal,
+): Promise<void> {
+  const token = sessionStorage.getItem("token");
+  const headers: Record<string, string> = { Accept: "text/event-stream" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const resp = await fetch(streamUrl, { headers, credentials: "include", signal });
+  if (!resp.ok || !resp.body) {
+    if (resp.status !== 401 && resp.status !== 403) onDrop();
+    return;
+  }
+
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (!signal.aborted) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      try {
+        const payload = JSON.parse(line.slice(5).trim()) as MessageHubStatusResponse;
+        if (payload && Array.isArray(payload.servers)) onMessage(payload);
+      } catch {
+        // Ignore malformed event
+      }
+    }
+  }
+  if (!signal.aborted) onDrop();
+}
+
 /** Fetches, streams via SSE, and tests live RabbitMQ Message Hub status. */
 export function useMessageHubStatus() {
   const [isTesting, setIsTesting] = useState(false);
@@ -194,29 +232,34 @@ export function useMessageHubStatus() {
 
   // Real-time SSE listener: receives instant cross-server disconnect/reconnect pushes
   useEffect(() => {
+    const controller = new AbortController();
     const streamUrl = `${BASE_URL || ""}/api/message-hub/stream`;
-    let es: EventSource | null = null;
-    try {
-      es = new EventSource(streamUrl, { withCredentials: true });
-      es.onmessage = (evt) => {
-        try {
-          const payload = JSON.parse(evt.data) as MessageHubStatusResponse;
-          if (payload && Array.isArray(payload.servers)) {
-            queryClient.setQueryData(["message-hub-live-status"], payload);
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const connect = () => {
+      if (controller.signal.aborted) return;
+      subscribeHubStream(
+        streamUrl,
+        (payload) => queryClient.setQueryData(["message-hub-live-status"], payload),
+        () => {
+          refetch();
+          if (!controller.signal.aborted) {
+            retryTimer = setTimeout(connect, 5000);
           }
-        } catch {
-          // Ignore malformed event
+        },
+        controller.signal,
+      ).catch(() => {
+        if (!controller.signal.aborted) {
+          refetch();
+          retryTimer = setTimeout(connect, 5000);
         }
-      };
-      es.onerror = () => {
-        // When This App's server stops, SSE drops immediately — trigger refetch to flip This App to OFFLINE
-        refetch();
-      };
-    } catch {
-      // EventSource not available
-    }
+      });
+    };
+
+    connect();
     return () => {
-      if (es) es.close();
+      controller.abort();
+      if (retryTimer) clearTimeout(retryTimer);
     };
   }, [queryClient, refetch]);
 

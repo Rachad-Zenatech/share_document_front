@@ -22,7 +22,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/AppShell/TopBarDialogs.tsx (304 lines) - top bar dialogs (components  app shell)
 - src/components/AppShell/messageHub/MessageHubServerCards.tsx (260 lines) - message hub server cards (components  app shell message hub)
 - src/components/AppShell/messageHub/types.ts (61 lines) - types (components  app shell message hub)
-- src/components/AppShell/messageHub/useMessageHubStatus.ts (270 lines) - use message hub status (components  app shell message hub)
+- src/components/AppShell/messageHub/useMessageHubStatus.ts (313 lines) - use message hub status (components  app shell message hub)
 - src/components/SecFilings/SecFilingDataGate.tsx (73 lines) - An external contributor's link carries a guest token instead of needing a login.
 - src/components/common/ErrorBoundary.tsx (48 lines) - error boundary (components common)
 - src/components/common/GlobalLoadingScreen.tsx (107 lines) - global loading screen (components common)
@@ -132,7 +132,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/SecFilings/components/ImportDocumentModal.tsx (623 lines) - import document modal (pages  sec filings components)
 - src/pages/SecFilings/components/InlineAddBlock.tsx (329 lines) - inline add block (pages  sec filings components)
 - src/pages/SecFilings/components/MediaBucketModal.tsx (579 lines) - media bucket modal (pages  sec filings components)
-- src/pages/SecFilings/components/MergeReviewModal.tsx (2484 lines) - merge review modal (pages  sec filings components)
+- src/pages/SecFilings/components/MergeReviewModal.tsx (2461 lines) - merge review modal (pages  sec filings components)
 - src/pages/SecFilings/components/MobileSigningModal.tsx (916 lines) - mobile signing modal (pages  sec filings components)
 - src/pages/SecFilings/components/NewProposalModal.tsx (103 lines) - new proposal modal (pages  sec filings components)
 - src/pages/SecFilings/components/OutlineBlockItems.tsx (51 lines) - outline block items (pages  sec filings components)

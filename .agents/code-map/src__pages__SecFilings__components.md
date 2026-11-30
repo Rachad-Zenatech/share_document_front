@@ -292,7 +292,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `handleAddUrl` (fn) L111
     - `handleDeleteAsset` (fn) L139
 
-## src/pages/SecFilings/components/MergeReviewModal.tsx (2484 lines) - merge review modal (pages  sec filings components)
+## src/pages/SecFilings/components/MergeReviewModal.tsx (2461 lines) - merge review modal (pages  sec filings components)
 - `formatSubmissionTime` (function) L68
 - `formatRelativeTime` (function) L83
 - `sanitizeTableCells` (const) L98
